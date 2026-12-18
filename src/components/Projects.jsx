@@ -1,7 +1,5 @@
 import { PROJECTS } from "../constants";
 
-import { useEffect, useState } from "react";
-
 const Projects = () => {
   return (
     <div className="border-b border-neutral-900 pb-4">
@@ -9,25 +7,34 @@ const Projects = () => {
       <div>
         {PROJECTS.map((project, index) => (
           <div key={index} className="mb-8 flex flex-wrap lg:justify-center">
-            <div className="w-full lg:w-1/4">
-              <img
-                src={project.image}
-                width={150}
-                height={150}
-                alt={project.title}
-                className="mb-6 rounded h-[140px]"
-              />
-              <div>
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Project
-                </a>
+            {(project.image || project.link || project.links?.length > 0) && (
+              <div className="w-full lg:w-1/4">
+                {project.image && (
+                  <img
+                    src={project.image}
+                    width={150}
+                    height={150}
+                    alt={project.title}
+                    className="mb-6 h-[140px] rounded"
+                  />
+                )}
+                {(project.links || (project.link ? [{ label: "View Project", url: project.link }] : [])).map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mr-4 underline ${project.category === "Personal project" ? "animate-pulse" : ""}`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
-            </div>
-            <div className="w-full max-w-xl lg:w-3/4">
+            )}
+            <div className={`w-full max-w-xl ${project.image || project.link || project.links?.length > 0 ? "lg:w-3/4" : "lg:w-full"}`}>
+              {project.category && (
+                <p className="mb-1 text-sm text-neutral-500">{project.category}</p>
+              )}
               <h6 className="mb-2 font-semibold">{project.title}</h6>
               <p className="mb-4 text-neutral-400">{project.description}</p>
 
